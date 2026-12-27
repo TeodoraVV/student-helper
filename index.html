@@ -347,8 +347,60 @@ main{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom,0px))}
 .au-google svg{width:20px;height:20px}
 .au-note{margin:4px 0 0;font-size:.78rem;color:var(--muted);text-align:center}
 .auth .tick{font-size:.9rem;font-weight:500;align-items:flex-start}
+
+/* app bar + side menu */
+.appbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ab-btn{border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--fg)}
+.ab-btn svg,.dr-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ab-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.2rem;letter-spacing:-.03em}
+.ab-logo .wl-sun{width:16px;height:16px;box-shadow:0 0 0 4px var(--accent-soft)}
+.ab-av,.av{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.05rem;display:grid;place-items:center;flex:none}
+.ab-av{margin-left:auto}
+main{padding-top:8px}
+.drawer-scrim{position:fixed;inset:0;z-index:45;background:color-mix(in srgb,#000 0%,transparent);transition:background .22s}
+.drawer-scrim.open{background:color-mix(in srgb,#000 40%,transparent)}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(300px,84vw);background:var(--bg);padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(18px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:4px;overflow:auto;transform:translateX(-102%);transition:transform .22s ease-out;box-shadow:12px 0 40px -20px color-mix(in srgb,#000 50%,transparent);border-radius:0 26px 26px 0}
+.drawer-scrim.open .drawer{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer-scrim{transition:none}}
+.dr-user{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:12px;margin-bottom:10px;text-align:left;box-shadow:var(--shadow)}
+.dr-who{display:flex;flex-direction:column;min-width:0}
+.dr-who b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-who span{font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-list{display:flex;flex-direction:column;gap:2px}
+.dr-item{display:flex;align-items:center;gap:14px;border:0;background:transparent;border-radius:14px;padding:12px;font-weight:600;font-size:1rem;color:var(--fg);text-align:left}
+.dr-item:hover{background:var(--surface-2)}
+.dr-item[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.dr-item.out{color:var(--bad)}
+.dr-sep{height:1px;background:var(--line);margin:8px 6px}
+/* profile */
+.pf-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 18px;box-shadow:var(--shadow)}
+.av.big{width:84px;height:84px;font-size:2.2rem;box-shadow:0 0 0 6px var(--accent-soft)}
+.pf-who{display:flex;flex-direction:column;gap:2px}
+.pf-who b{font-size:1.35rem;letter-spacing:-.02em}
+.pf-who span{color:var(--muted);font-size:.92rem}
+.pf-bio{margin:0;color:var(--fg);font-size:.95rem}
+.pf-none{color:var(--muted);font-weight:500}
+.pf-act{border:0;border-top:1px solid var(--line);background:transparent;width:100%;text-align:left;font:inherit;color:inherit}
+.pf-act:first-child{border-top:0}
+.pf-act > span{font-size:1.3rem;color:var(--muted)}
+section > .btn.danger{margin-top:6px}
 </style>
 
+<header class="appbar">
+  <button class="ab-btn" id="menu-btn" aria-label="Отвори менюто" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <span class="ab-logo"><span class="wl-sun" aria-hidden="true"></span>Dayvia</span>
+  <button class="ab-av" id="ab-av" data-go="profile" aria-label="Моят профил">?</button>
+</header>
+<div class="drawer-scrim" id="drawer" hidden>
+  <nav class="drawer" aria-label="Меню">
+    <button class="dr-user" data-go="profile"><span class="av" id="dr-av">?</span><span class="dr-who"><b id="dr-name">Профил</b><span id="dr-mail">Виж и редактирай профила си</span></span></button>
+    <div class="dr-list" id="dr-list"></div>
+    <div class="dr-sep"></div>
+    <button class="dr-item" data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Моят профил</button>
+    <button class="dr-item" data-act="settings"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/></svg>Тема и настройки</button>
+    <button class="dr-item out" data-act="logout"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg>Изход</button>
+  </nav>
+</div>
 <main id="app">
   <div class="view" id="view-today"></div>
   <div class="view" id="view-calendar" hidden></div>
@@ -357,6 +409,7 @@ main{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom,0px))}
   <div class="view" id="view-shop" hidden></div>
   <div class="view" id="view-deals" hidden></div>
   <div class="view" id="view-closet" hidden></div>
+  <div class="view" id="view-profile" hidden></div>
 </main>
 <button class="fab" id="fab" aria-label="Добави">+</button>
 <nav class="tabs" aria-label="Раздели"><div class="in">
@@ -729,7 +782,7 @@ function renderToday(){
   const limit = Number(S.settings.limit||0);
   return `${statusNote()}
   <header class="top"><div><h1>${now.toLocaleDateString("bg-BG",{weekday:"long"}).replace(/^./,c=>c.toUpperCase())}</h1>
-    <p class="sub">${(()=>{ const u=ls.get("dv-user",null); return u&&u.name ? "Здравей, "+esc(u.name)+"! " : ""; })()}${now.toLocaleDateString("bg-BG",{day:"numeric",month:"long",year:"numeric"})}${loading?" · зареждане…":""}</p></div><button class="icon-btn" data-act="settings" aria-label="Тема и настройки">${ICON_PALETTE}</button></header>
+    <p class="sub">${profileData().name ? "Здравей, "+esc(profileData().name.split(" ")[0])+"! " : ""}${now.toLocaleDateString("bg-BG",{day:"numeric",month:"long",year:"numeric"})}${loading?" · зареждане…":""}</p></div><button class="icon-btn" data-act="settings" aria-label="Тема и настройки">${ICON_PALETTE}</button></header>
   ${remindersHTML()}
   ${(()=>{ const l = liveDeals().slice(0,3); return l.length ? `<section><h2>Happy hour сега</h2><div class="list">${l.map(o=>dealCard(o.x, o.info.left!==null?`<span class="pill live">${fmtLeft(o.info.left)}</span>`:"")).join("")}</div></section>` : ""; })()}
   <div class="today-stats">
@@ -1061,8 +1114,88 @@ function settingsForm(){
     };
   });
 }
+// ---------- profile ----------
+const initial = n => (String(n||"").trim()[0] || "?").toUpperCase();
+function profileData(){
+  const u = ls.get("dv-user",null) || {}, p = S.settings.profile || {};
+  return {name: p.name ?? u.name ?? "", email: p.email ?? u.email ?? "", uni: p.uni || "", major: p.major || "", year: p.year || "", fn: p.fn || "", bio: p.bio || ""};
+}
+const YEARS = ["1 курс","2 курс","3 курс","4 курс","Магистър","Докторант"];
+function renderProfile(){
+  const p = profileData();
+  const row = (k,v) => `<div class="item"><div class="grow"><div class="m">${k}</div><div class="t">${v?esc(v):`<span class="pf-none">не е попълнено</span>`}</div></div></div>`;
+  return `${statusNote()}<header class="top"><h1>Профил</h1></header>
+  <div class="pf-card">
+    <span class="av big">${esc(initial(p.name))}</span>
+    <div class="pf-who"><b>${esc(p.name||"Без име")}</b><span>${esc(p.email||"")}</span></div>
+    ${p.bio?`<p class="pf-bio">${esc(p.bio)}</p>`:""}
+    <button class="btn" data-act="edit-profile">Редактирай профила</button>
+  </div>
+  <section><h2>Университет</h2><div class="list">
+    ${row("Университет",p.uni)}${row("Специалност",p.major)}${row("Курс",p.year)}${row("Факултетен номер",p.fn)}
+  </div></section>
+  <section><h2>Сигурност</h2><div class="list">
+    <button class="item pf-act" data-act="change-pass"><div class="grow"><div class="t">Смени паролата</div><div class="m">Нова парола за вход в Dayvia</div></div><span aria-hidden="true">›</span></button>
+    <button class="item pf-act" data-act="settings"><div class="grow"><div class="t">Тема и настройки</div><div class="m">Цветове, тъмен режим, напомняния</div></div><span aria-hidden="true">›</span></button>
+  </div>
+  <button class="btn danger" data-act="logout">Изход от профила</button></section>`;
+}
+function profileForm(){
+  const p = profileData();
+  openSheet("Редактирай профила", `<form class="form" id="f">
+    <label class="f" for="p-name">Име<input type="text" id="p-name" required value="${esc(p.name)}" autocomplete="name"></label>
+    <label class="f" for="p-mail">Имейл<input type="text" id="p-mail" inputmode="email" value="${esc(p.email)}" autocomplete="email"></label>
+    <label class="f" for="p-bio">Няколко думи за теб<input type="text" id="p-bio" maxlength="120" value="${esc(p.bio)}" placeholder="по желание"></label>
+    <label class="f" for="p-uni">Университет<input type="text" id="p-uni" value="${esc(p.uni)}" placeholder="напр. ТУ – София"></label>
+    <label class="f" for="p-major">Специалност<input type="text" id="p-major" value="${esc(p.major)}" placeholder="напр. Киберсигурност"></label>
+    <div class="two"><label class="f" for="p-year">Курс<select id="p-year"><option value="">—</option>${YEARS.map(y=>`<option ${p.year===y?"selected":""}>${y}</option>`).join("")}</select></label>
+      <label class="f" for="p-fn">Факултетен номер<input type="text" id="p-fn" inputmode="numeric" value="${esc(p.fn)}" placeholder="по желание"></label></div>
+    <p class="au-err" id="p-err" role="alert" hidden></p>
+    <button class="btn" type="submit">Запази промените</button></form>`, root=>{
+    root.querySelector("#f").onsubmit = e=>{ e.preventDefault();
+      const v = id => root.querySelector(id).value.trim();
+      const prof = {name:v("#p-name"), email:v("#p-mail"), bio:v("#p-bio"), uni:v("#p-uni"), major:v("#p-major"), year:root.querySelector("#p-year").value, fn:v("#p-fn")};
+      const er = root.querySelector("#p-err");
+      if (!prof.name){ er.textContent="Напиши името си."; er.hidden=false; return; }
+      if (prof.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(prof.email)){ er.textContent="Напиши имейла във вида ime@primer.bg."; er.hidden=false; return; }
+      const u = ls.get("dv-user",null); if (u) ls.set("dv-user", {...u, name:prof.name, email:prof.email||u.email});
+      closeSheet(); safe(saveSettings({profile:prof}), "Профилът е запазен");
+    };
+  });
+}
+function passForm(){
+  openSheet("Смени паролата", `<form class="form" id="f">
+    <label class="f" for="pw-old">Сегашна парола<input type="password" id="pw-old" autocomplete="current-password"></label>
+    <label class="f" for="pw-new">Нова парола<input type="password" id="pw-new" autocomplete="new-password" placeholder="поне 8 символа"></label>
+    <label class="f" for="pw-new2">Повтори новата парола<input type="password" id="pw-new2" autocomplete="new-password"></label>
+    <p class="au-err" id="pw-err" role="alert" hidden></p>
+    <p class="hint" style="margin:0">В демо версията паролите не се пазят. Смяната ще работи в самостоятелното приложение.</p>
+    <button class="btn" type="submit">Смени паролата</button></form>`, root=>{
+    root.querySelector("#f").onsubmit = e=>{ e.preventDefault();
+      const er = root.querySelector("#pw-err"), a = root.querySelector("#pw-new").value, b = root.querySelector("#pw-new2").value;
+      const bad = m => { er.textContent=m; er.hidden=false; };
+      if (!root.querySelector("#pw-old").value) return bad("Напиши сегашната си парола.");
+      if (a.length<8) return bad("Новата парола трябва да е поне 8 символа.");
+      if (a!==b) return bad("Новите пароли не съвпадат.");
+      closeSheet(); toast("Готово. В демото паролата не се пази.");
+    };
+  });
+}
+// ---------- drawer ----------
+function openDrawer(){ const d=$("#drawer"); d.hidden=false; requestAnimationFrame(()=>d.classList.add("open")); $("#menu-btn").setAttribute("aria-expanded","true"); const f=d.querySelector("button"); if(f) f.focus(); }
+function closeDrawer(){ const d=$("#drawer"); if (d.hidden) return; d.classList.remove("open"); $("#menu-btn").setAttribute("aria-expanded","false");
+  setTimeout(()=>{ d.hidden=true; }, matchMedia("(prefers-reduced-motion:reduce)").matches?0:220); }
+(function(){
+  const list = $("#dr-list");
+  document.querySelectorAll("nav.tabs button").forEach(b=>{
+    const it = document.createElement("button"); it.className="dr-item"; it.dataset.go=b.dataset.tab;
+    it.appendChild(b.querySelector("svg").cloneNode(true)); it.appendChild(document.createTextNode(b.childNodes[1].textContent.trim()));
+    list.appendChild(it); });
+  $("#menu-btn").onclick = openDrawer;
+  $("#drawer").addEventListener("click", e=>{ if (e.target.id==="drawer" || e.target.closest("[data-go],[data-act]")) closeDrawer(); });
+})();
 function render(){
-  const views = {today:renderToday, calendar:renderCalendar, budget:renderBudget, deals:renderDeals, uni:renderUni, shop:renderShop, closet:renderCloset};
+  const views = {profile:renderProfile, today:renderToday, calendar:renderCalendar, budget:renderBudget, deals:renderDeals, uni:renderUni, shop:renderShop, closet:renderCloset};
   const v = $("#view-"+tab);
   const keep = document.activeElement && (document.activeElement.id==="shop-input"||document.activeElement.id==="outfit-name");
   const keepId = keep ? document.activeElement.id : null;
@@ -1070,9 +1203,13 @@ function render(){
   const fabEl = $("#fab"); document.body.appendChild(fabEl);
   v.innerHTML = views[tab]();
   document.querySelectorAll(".view").forEach(el=>el.hidden = el.id!=="view-"+tab);
+  { const p = profileData(), ini = initial(p.name);
+    $("#ab-av").textContent = ini; $("#dr-av").textContent = ini;
+    $("#dr-name").textContent = p.name || "Моят профил"; $("#dr-mail").textContent = p.email || "Виж и редактирай профила си";
+    document.querySelectorAll("#drawer [data-go]").forEach(b=>{ if (b.dataset.go===tab && !b.classList.contains("dr-user")) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
   document.querySelectorAll("nav.tabs button").forEach(b=>{ if (b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   { const nb = upcomingPayments().length, bd = $("#badge-budget"); bd.hidden = !nb; bd.textContent = nb; }
-  $("#fab").hidden = tab==="today" || tab==="shop" || (tab==="closet" && closetMode==="combo");
+  $("#fab").hidden = tab==="profile" || tab==="today" || tab==="shop" || (tab==="closet" && closetMode==="combo");
   { const h = v.querySelector("header.top"); if (h && !fabEl.hidden) h.appendChild(fabEl); }
   if (keep){ const i=document.getElementById(keepId); if(i){ i.value=draft; i.focus(); } }
   if (tab==="today") wireOutfitChips(v);
@@ -1244,6 +1381,9 @@ document.addEventListener("click", async e=>{
     case "mnext": month.setMonth(month.getMonth()+1); return render();
     case "limit": return limitForm();
     case "settings": return settingsForm();
+    case "logout": if (window.dvLogout) window.dvLogout(); return;
+    case "edit-profile": return profileForm();
+    case "change-pass": return passForm();
     case "add-rec": return recurringForm();
     case "cprev": case "cnext": calMonth.setMonth(calMonth.getMonth() + (ds.act==="cprev"?-1:1));
       calSel = monthKey(calMonth)===monthKey(new Date()) ? todayISO() : monthKey(calMonth)+"-01"; return render();
@@ -1284,7 +1424,7 @@ $("#fab").onclick = ()=>{
   if (tab==="uni") return uniMode==="schedule" ? classForm() : deadlineForm();
   if (tab==="closet") return clothForm();
 };
-document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeSheet(); });
+document.addEventListener("keydown", e=>{ if (e.key==="Escape"){ closeSheet(); closeDrawer(); } });
 
 // ---------- welcome + login ----------
 (function(){
