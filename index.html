@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body>
-<title>Студентски помощник</title>
+<title>Dayvia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -296,6 +296,30 @@ header.top #fab{position:static;transform:none;order:1;margin-left:auto;width:46
 header.top > h1{order:0}
 header.top > .month{order:2;flex-basis:100%}
 main{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom,0px))}
+
+/* welcome screen */
+.welcome{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:flex;justify-content:center;padding:calc(36px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+.wl-in{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;min-height:100%}
+.wl-brand{display:flex;align-items:center;gap:10px}
+.wl-brand h1{font-size:2.6rem;letter-spacing:-.045em}
+.wl-sun{width:30px;height:30px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 7px var(--accent-soft);flex:none}
+.wl-tag{margin:0;font-size:1.15rem;font-weight:600;color:var(--muted)}
+.wl-path{width:100%;height:auto;margin:6px 0 2px;overflow:visible}
+.wl-road{fill:none;stroke:var(--line);stroke-width:10;stroke-linecap:round}
+.wl-road-on{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:.02 .03}
+.wl-stop circle{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.wl-stop path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wl-path text{font-family:var(--body);font-size:14px;font-weight:700;fill:var(--fg)}
+.wl-text{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.wl-go{margin-top:auto;padding:16px;font-size:1.05rem;border-radius:18px}
+.welcome.out{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:no-preference){
+  .wl-road-on{stroke-dasharray:1;stroke-dashoffset:1;animation:wl-draw 1.6s .2s ease-out forwards}
+  .wl-stop{opacity:0;animation:wl-pop .35s ease-out forwards}
+  .wl-stop:nth-of-type(1){animation-delay:.2s}.wl-stop:nth-of-type(2){animation-delay:.6s}.wl-stop:nth-of-type(3){animation-delay:1s}.wl-stop:nth-of-type(4){animation-delay:1.5s}
+  @keyframes wl-draw{to{stroke-dashoffset:0}}
+  @keyframes wl-pop{to{opacity:1}}
+}
 </style>
 
 <main id="app">
@@ -318,6 +342,23 @@ main{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom,0px))}
   <button data-tab="closet"><svg viewBox="0 0 24 24"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .7-2 2l8.5 6.5c.8.6.4 1.5-.5 1.5H4c-.9 0-1.3-.9-.5-1.5L12 9"/></svg>Гардероб</button>
 </div></nav>
 <div id="sheet-root"></div>
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wl-name">
+  <div class="wl-in">
+    <div class="wl-brand"><span class="wl-sun" aria-hidden="true"></span><h1 id="wl-name">Dayvia</h1></div>
+    <p class="wl-tag">Целият ти ден на едно място</p>
+    <svg class="wl-path" viewBox="0 0 320 300" aria-hidden="true">
+      <path class="wl-road" d="M40 30 C 180 20, 270 40, 260 95 C 250 150, 60 120, 70 180 C 80 240, 260 210, 270 265"/>
+      <path class="wl-road-on" pathLength="1" d="M40 30 C 180 20, 270 40, 260 95 C 250 150, 60 120, 70 180 C 80 240, 260 210, 270 265"/>
+      <g class="wl-stop" transform="translate(40 30)"><circle r="20"/><path d="M-8-6h16v13h-16zM-8-1h16M-4-10v4M4-10v4"/></g>
+      <g class="wl-stop" transform="translate(260 95)"><circle r="20"/><path d="M-9-6h18v12h-18zM-9-2h18M3 2h3"/></g>
+      <g class="wl-stop" transform="translate(70 180)"><circle r="20"/><path d="M-7-4h14l-1.5 11h-11zM-3-4a3 3 0 0 1 6 0"/></g>
+      <g class="wl-stop" transform="translate(270 265)"><circle r="20"/><path d="M0-7a2 2 0 1 1 2 2c-1 0-2 .7-2 2l7 5c.7.5.3 1.2-.4 1.2h-13.2c-.7 0-1.1-.7-.4-1.2l7-5"/></g>
+      <text x="40" y="70" text-anchor="middle">Часове</text><text x="226" y="100" text-anchor="end">Бюджет</text><text x="102" y="185">Пазар</text><text x="238" y="270" text-anchor="end">Тоалет</text>
+    </svg>
+    <p class="wl-text">Лекции и срокове, разходите за месеца, списъкът за пазар и тоалет за деня. Всичко подредено по пътя ти.</p>
+    <button class="btn wl-go" id="wl-go">Започни</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1192,6 +1233,16 @@ $("#fab").onclick = ()=>{
 };
 document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeSheet(); });
 
+// ---------- welcome ----------
+(function(){
+  const w = $("#welcome"); if (!w) return;
+  let seen = false; try{ seen = localStorage.getItem("dv-welcomed")==="1"; }catch(e){}
+  if (seen && !/[?&]welcome/.test(location.search)) return;
+  w.hidden = false; document.body.style.overflow="hidden";
+  $("#wl-go").onclick = ()=>{ try{ localStorage.setItem("dv-welcomed","1"); }catch(e){}
+    w.classList.add("out"); document.body.style.overflow="";
+    setTimeout(()=>{ w.hidden = true; }, matchMedia("(prefers-reduced-motion:reduce)").matches?0:320); };
+})();
 boot();
 })();
 </script>
