@@ -279,6 +279,23 @@ nav.tabs button[aria-current="page"] svg{stroke-width:2.2}
 .sheet{border-radius:var(--r-lg) var(--r-lg) 0 0}
 .sheet h3{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
 .toast{background:var(--fg)}
+
+/* corrections (Dec 2026) */
+main{padding-bottom:calc(var(--nav-h) + 112px + env(safe-area-inset-bottom,0px))}
+section > h2::first-letter{text-transform:uppercase}
+.cal-h span{text-transform:none;letter-spacing:0;font-size:.78rem}
+.chips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);padding-right:28px}
+nav.tabs{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+nav.tabs .in{height:68px;padding:0 3px}
+nav.tabs button{font-size:.68rem;letter-spacing:-.02em;margin:6px 0;gap:4px;white-space:nowrap}
+nav.tabs button svg{width:21px;height:21px}
+.fab{bottom:calc(68px + 28px + env(safe-area-inset-bottom,0px))}
+
+/* "+" lives in the page header, so it never covers content */
+header.top #fab{position:static;transform:none;order:1;margin-left:auto;width:46px;height:46px;border-radius:16px;font-size:1.6rem;line-height:1;flex:none;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ua) 70%,transparent)}
+header.top > h1{order:0}
+header.top > .month{order:2;flex-basis:100%}
+main{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom,0px))}
 </style>
 
 <main id="app">
@@ -956,11 +973,13 @@ function render(){
   const keep = document.activeElement && (document.activeElement.id==="shop-input"||document.activeElement.id==="outfit-name");
   const keepId = keep ? document.activeElement.id : null;
   const draft = keep ? document.activeElement.value : null;
+  const fabEl = $("#fab"); document.body.appendChild(fabEl);
   v.innerHTML = views[tab]();
   document.querySelectorAll(".view").forEach(el=>el.hidden = el.id!=="view-"+tab);
   document.querySelectorAll("nav.tabs button").forEach(b=>{ if (b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   { const nb = upcomingPayments().length, bd = $("#badge-budget"); bd.hidden = !nb; bd.textContent = nb; }
   $("#fab").hidden = tab==="today" || tab==="shop" || (tab==="closet" && closetMode==="combo");
+  { const h = v.querySelector("header.top"); if (h && !fabEl.hidden) h.appendChild(fabEl); }
   if (keep){ const i=document.getElementById(keepId); if(i){ i.value=draft; i.focus(); } }
   if (tab==="today") wireOutfitChips(v);
 }
